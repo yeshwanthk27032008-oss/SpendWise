@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1120">
+
+    <title>SpendWise | Smart Finance Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- WELCOME SCREEN -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-content">
+            <div class="welcome-logo">S<span>W</span></div>
+            <h1>SpendWise<span>.</span></h1>
+            <p>Smart money management starts here.</p>
+            <div class="loading-track">
+                <div class="loading-progress"></div>
+            </div>
+            <small>Preparing your dashboard...</small>
+        </div>
+    </div>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2 class="logo">Spend<span>Wise.</span></h2>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <nav>
+                <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+                <a href="#transactions" class="nav-link">↗ Transactions</a>
+                <a href="#budget" class="nav-link">◷ Budget</a>
+                <a href="#reports" class="nav-link">▤ Analytics</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Spend smarter. Live better.</p>
+                <small>SpendWise © 2026</small>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content" id="dashboard">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your financial overview.</p>
+                </div>
+
+                <div class="profile">
+                    <div class="avatar">Y</div>
+                    <div>
+                        <strong>My Account</strong>
+                        <small>Personal User</small>
+                    </div>
+                </div>
+            </header>
+
+            <!-- OVERVIEW -->
+            <section class="overview">
+
+                <div class="card">
+                    <div class="card-heading">
+                        <span>Total Balance</span>
+                        <span>💰</span>
+                    </div>
+                    <h2 id="totalBalance">₹0.00</h2>
+                    <small>Available balance</small>
+                </div>
+
+                <div class="card">
+                    <div class="card-heading">
+                        <span>Total Income</span>
+                        <span>↗</span>
+                    </div>
+                    <h2 id="totalIncome">₹0.00</h2>
+                    <small class="green">Money received</small>
+                </div>
+
+                <div class="card">
+                    <div class="card-heading">
+                        <span>Total Expenses</span>
+                        <span>↘</span>
+                    </div>
+                    <h2 id="totalExpense">₹0.00</h2>
+                    <small class="red">Money spent</small>
+                </div>
+
+            </section>
+
+            <!-- TRANSACTIONS AND BUDGET -->
+            <section class="content-grid">
+
+                <div class="panel" id="transactions">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Transactions</h3>
+                            <p class="subtitle">Your latest money activities</p>
+                        </div>
+
+                        <button class="text-btn" id="clearTransactions">
+                            Clear All
+                        </button>
+                    </div>
+
+                    <div id="transactionList"></div>
+
+                </div>
+
+                <div class="panel" id="budget">
+
+                    <h3>Monthly Budget</h3>
+                    <p class="subtitle">Track your monthly spending</p>
+
+                    <div class="budget-amount">
+                        <h2 id="budgetSpent">₹0</h2>
+                        <span id="budgetLimitText">of ₹30,000</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-fill" id="budgetProgress"></div>
+                    </div>
+
+                    <p class="budget-note" id="budgetMessage">0% used</p>
+
+                    <div class="budget-footer">
+                        <span>Remaining budget</span>
+                        <strong id="budgetRemaining">₹30,000</strong>
+                    </div>
+
+                    <button class="outline-btn" id="editBudget">
+                        Edit Budget
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- QUICK ACTIONS -->
+            <section class="panel quick-actions">
+
+                <div>
+                    <h3>Quick Actions</h3>
+                    <p class="subtitle">Manage your money easily</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="primary-btn" id="addIncomeBtn">
+                        + Add Income
+                    </button>
+
+                    <button class="danger-btn" id="addExpenseBtn">
+                        − Add Expense
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- ANALYTICS -->
+            <section class="panel analytics-section" id="reports">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Financial Analytics</h2>
+                        <p class="subtitle">
+                            Understand your spending patterns
+                        </p>
+                    </div>
+
+                    <span class="analytics-badge">Live Analytics</span>
+                </div>
+
+                <div class="analytics-grid">
+
+                    <div class="chart-card">
+                        <h3>Income vs Expenses</h3>
+                        <p class="subtitle">Last 6 months</p>
+
+                        <div class="chart-container">
+                            <canvas id="incomeExpenseChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Expense Breakdown</h3>
+                        <p class="subtitle">By category</p>
+
+                        <div class="chart-container">
+                            <canvas id="expenseCategoryChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="statistics-grid">
+
+                    <div class="stat-box">
+                        <span>Monthly Income</span>
+                        <h3 id="monthlyIncome">₹0</h3>
+                    </div>
+
+                    <div class="stat-box">
+                        <span>Monthly Expenses</span>
+                        <h3 id="monthlyExpense">₹0</h3>
+                    </div>
+
+                    <div class="stat-box">
+                        <span>Monthly Savings</span>
+                        <h3 id="monthlySavings">₹0</h3>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer>
+                © 2026 SpendWise. Smart money management starts here.
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- TRANSACTION MODAL -->
+    <div class="modal" id="transactionModal">
+
+        <div class="modal-content">
+
+            <button class="close-btn" id="closeModal">&times;</button>
+
+            <h2 id="modalTitle">Add Transaction</h2>
+            <p class="subtitle">Enter your transaction details.</p>
+
+            <form id="transactionForm">
+
+                <label for="transactionType">Transaction Type</label>
+                <select id="transactionType" required>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+
+                <label for="description">Description</label>
+                <input type="text" id="description"
+                    placeholder="Example: Salary, Food" maxlength="50" required>
+
+                <label for="amount">Amount (₹)</label>
+                <input type="number" id="amount"
+                    placeholder="Enter amount" min="0.01" step="0.01" required>
+
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="Salary">Salary</option>
+                    <option value="Business">Business</option>
+                    <option value="Food">Food</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Education">Education</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="transactionDate">Date</label>
+                <input type="date" id="transactionDate" required>
+
+                <button type="submit" class="save-btn">
+                    Save Transaction
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- BUDGET MODAL -->
+    <div class="modal" id="budgetModal">
+
+        <div class="modal-content">
+
+            <button class="close-btn" id="closeBudgetModal">&times;</button>
+
+            <h2>Set Monthly Budget</h2>
+            <p class="subtitle">Choose your monthly expense limit.</p>
+
+            <form id="budgetForm">
+
+                <label for="newBudget">Budget Amount (₹)</label>
+
+                <input type="number" id="newBudget"
+                    min="1" step="0.01" required>
+
+                <button type="submit" class="save-btn">
+                    Save Budget
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
